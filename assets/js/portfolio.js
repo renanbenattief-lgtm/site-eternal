@@ -307,14 +307,10 @@
   }
   $$('.pf-filter button').forEach((b) => {
     const cat = b.dataset.cat;
-    const count = cat === 'all' ? items.length : items.filter((it) => it.cats.includes(cat)).length;
-    const i = $('i', b);
-    if (i) i.textContent = pad(count);
-    if (!count) b.hidden = true;
+    // a página mostra alguns trabalhos, sem dizer quantos: o filtro não leva contagem
+    if (cat !== 'all' && !items.some((it) => it.cats.includes(cat))) b.hidden = true;
     b.addEventListener('click', () => { sfx('whoosh', 0.35); applyFilter(cat); });
   });
-  const countEl = $('#pfCount');
-  if (countEl) countEl.textContent = pad(items.length);
 
   // a tela liga quando entra em cena; os laços só rodam perto da janela
   function updateTilt() {

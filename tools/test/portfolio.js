@@ -28,7 +28,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     emptyArts: Array.from(document.querySelectorAll('.pf-case .pf-frame__screen')).filter((e) => !e.querySelector('svg, img') || e.querySelector('svg').childElementCount < 5).length,
     overflowX: document.documentElement.scrollWidth - window.innerWidth,
     headerW: Array.from(document.querySelectorAll('#header > *')).map((e) => Math.round(e.getBoundingClientRect().right)),
-    counts: Array.from(document.querySelectorAll('.pf-filter button')).map((b) => b.textContent.trim().replace(/\s+/g, ' ')),
+    filtros: Array.from(document.querySelectorAll('.pf-filter button')).map((b) => b.textContent.trim().replace(/\s+/g, ' ')),
   }));
   console.log(mode, JSON.stringify(info));
   const scrollTo = async (sel, off = 0) => {

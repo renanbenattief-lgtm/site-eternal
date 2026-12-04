@@ -36,7 +36,9 @@ Este arquivo e a pasta `tools/` não vão para o site no ar (ver `.vercelignore`
   Sem link para site de cliente e sem número de resultado.
 - Cada trabalho é um `<article class="pf-case">` em `portfolio.html`. O índice, a numeração, os filtros e a
   constelação da abertura são montados sozinhos a partir desses blocos: para incluir ou tirar um trabalho,
-  basta incluir ou tirar o bloco (e ajustar o "11" de `#pfCount`, que serve de reserva sem JavaScript).
+  basta incluir ou tirar o bloco.
+- A página apresenta "alguns dos trabalhos que já fizemos": não mostrar quantidade de trabalhos nem
+  contagem nos filtros.
 - As capas são ilustrações desenhadas em código (`ART` em `assets/js/portfolio.js`, uma por `data-art`).
   Para usar uma imagem real no lugar, pôr `data-shot="assets/portfolio/arquivo.jpg"` no
   `.pf-frame__screen` (proporção 16:10), sempre com nome e dados do cliente escondidos.
