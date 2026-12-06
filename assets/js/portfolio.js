@@ -267,9 +267,36 @@
     if (!fn) return '';
     return `<svg class="pf-art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${fn('pfa' + (artSeq++), variant)}</svg>`;
   }
+  /* telas reais: data-shots="nome-1,nome-2" → assets/portfolio/nome-1.webp ... (1440x900).
+     A primeira carrega com a página; as outras só quando o trabalho chega perto da tela. */
+  const SHOT = (n) => 'assets/portfolio/' + n + '.webp';
   function mountScreen(el) {
+    const shots = (el.dataset.shots || '').split(',').map((s) => s.trim()).filter(Boolean);
+    el.classList.toggle('has-shots', shots.length > 0);
+    el._k = 0;
+    if (shots.length) {
+      el.innerHTML = '<div class="pf-shots">' + shots.map((s, i) => (i === 0
+        ? `<img class="is-on" src="${SHOT(s)}" alt="" loading="lazy" decoding="async">`
+        : `<img data-src="${SHOT(s)}" alt="" decoding="async">`)).join('') + '</div>'
+        + (shots.length > 1 ? '<span class="pf-shots__dots">' + shots.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('') + '</span>' : '')
+        + '<span class="pf-frame__glare"></span>';
+      return;
+    }
     const shot = el.dataset.shot;
     el.innerHTML = (shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : artSVG(el.dataset.art, el.dataset.variant)) + '<span class="pf-frame__glare"></span>';
+  }
+  function loadShots(el) {
+    $$('img[data-src]', el).forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+  }
+  function showShot(el, k) {
+    const imgs = $$('.pf-shots img', el);
+    if (!imgs.length) return;
+    k = (k + imgs.length) % imgs.length;
+    const next = imgs[k];
+    if (!next.getAttribute('src') || !next.complete || !next.naturalWidth) { loadShots(el); return; }
+    imgs.forEach((im, i) => im.classList.toggle('is-on', i === k));
+    $$('.pf-shots__dots i', el).forEach((d, i) => d.classList.toggle('is-on', i === k));
+    el._k = k;
   }
 
   /* ---------------------------------------------------------------------
@@ -332,7 +359,10 @@
       lit.unobserve(e.target);
     }), { threshold: 0.3 });
     const near = new IntersectionObserver((es) => {
-      es.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting));
+      es.forEach((e) => {
+        e.target.classList.toggle('is-near', e.isIntersecting);
+        if (e.isIntersecting) { const s = $('.pf-frame__screen.has-shots', e.target); if (s) loadShots(s); }
+      });
       updateTilt();
     }, { rootMargin: '45% 0px 45% 0px' });
     const rv = new IntersectionObserver((es) => es.forEach((e) => {
@@ -343,8 +373,25 @@
     items.forEach((it) => { lit.observe($('.pf-case__visual', it.el)); near.observe(it.el); });
     $$('[data-rv]').forEach((el) => rv.observe(el));
   } else {
-    items.forEach((it) => it.el.classList.add('is-lit', 'is-near'));
+    items.forEach((it) => { it.el.classList.add('is-lit', 'is-near'); if (it.screen) loadShots(it.screen); });
     $$('[data-rv]').forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* troca as telas de cada trabalho em sequência, só enquanto ele está à vista */
+  if (!reduced) {
+    let tick = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      tick++;
+      items.forEach((it, i) => {
+        const s = it.screen;
+        if (!s || !s.classList.contains('has-shots') || it.el.hidden) return;
+        if (!it.el.classList.contains('is-lit') || !it.el.classList.contains('is-near')) return;
+        if ((tick + i) % 2) return;            /* um compasso de diferença entre trabalhos vizinhos */
+        if (s.matches(':hover')) return;       /* parado enquanto o mouse está em cima */
+        showShot(s, (s._k || 0) + 1);
+      });
+    }, 1900);
   }
   // reflexo que segue o mouse dentro da moldura
   if (finePointer) {
@@ -656,6 +703,7 @@
         screen.dataset.art = it.screen.dataset.art || '';
         screen.dataset.variant = it.screen.dataset.variant || '';
         if (it.screen.dataset.shot) screen.dataset.shot = it.screen.dataset.shot; else delete screen.dataset.shot;
+        if (it.screen.dataset.shots) screen.dataset.shots = it.screen.dataset.shots.split(',')[0]; else delete screen.dataset.shots;
         mountScreen(screen);
         peek.classList.remove('is-lit');
         void peek.offsetWidth;

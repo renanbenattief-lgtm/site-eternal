@@ -39,9 +39,19 @@ Este arquivo e a pasta `tools/` não vão para o site no ar (ver `.vercelignore`
   basta incluir ou tirar o bloco.
 - A página apresenta "alguns dos trabalhos que já fizemos": não mostrar quantidade de trabalhos nem
   contagem nos filtros.
-- As capas são ilustrações desenhadas em código (`ART` em `assets/js/portfolio.js`, uma por `data-art`).
-  Para usar uma imagem real no lugar, pôr `data-shot="assets/portfolio/arquivo.jpg"` no
-  `.pf-frame__screen` (proporção 16:10), sempre com nome e dados do cliente escondidos.
+- **Telas reais** (pedido do Renan, dez/2026): 9 dos 11 trabalhos mostram telas de verdade, trocando sozinhas
+  enquanto o trabalho está à vista: `data-shots="nome-1,nome-2,nome-3"` no `.pf-frame__screen` aponta para
+  `assets/portfolio/nome-N.webp` (1440x900, WebP). Painel do ouro e Símbolo lapidado continuam com a ilustração
+  (`data-art`), por não haver tela que dê para mostrar.
+- Regras das telas: logo e nome do cliente sempre desfocados; nos sistemas, só dados de exemplo (nomes,
+  telefones e valores inventados). Nada de dado real de cliente. Conferir cada imagem ampliada antes de publicar.
+- Como as telas foram feitas: cada projeto do GitHub do Renan rodou aqui, com um banco de mentira
+  (`tools/capturas/mocksb.js` + os dados de `tools/capturas/exemplos/`), e o navegador automático tirou as
+  fotos já com a marca desfocada (`tools/capturas/lib.js`). `finish.py` aplica borrões extras por região e
+  gera o WebP. As fotos de bateria dos anúncios de exemplo são renderizadas com marcas inventadas
+  (`tools/capturas/bateria/`). Para refazer: `cd tools/capturas && npm install`; nos projetos em TanStack,
+  rodar `python3 tools/capturas/pin.py <projeto>` antes do `npm install` (fixa as versões do bun.lock).
+- Sem tela real, a capa é uma ilustração desenhada em código (`ART` em `assets/js/portfolio.js`, uma por `data-art`).
 - Filtros: `data-cat` aceita `site`, `sistema`, `tech`, `marca` (pode ter mais de um).
 
 ## Cabeçalho

@@ -176,9 +176,24 @@
 .pf-frame__screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #06080A; }
 .pf-frame__screen > svg, .pf-frame__screen > img { display: block; width: 100%; height: 100%; }
 .pf-frame__screen > img { object-fit: cover; object-position: top center; }
+/* telas reais em sequência: troca suave, com um leve recuo de câmera */
+.pf-shots { position: absolute; inset: 0; z-index: 0; }
+.pf-shots img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  opacity: 0; transform: scale(1.04); transition: opacity 0.9s var(--ease-out), transform 4.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.pf-shots img.is-on { opacity: 1; transform: scale(1); }
+.pf-shots__dots {
+  position: absolute; left: 50%; bottom: 12px; z-index: 3; display: flex; gap: 6px; padding: 6px 8px; transform: translateX(-50%);
+  border-radius: 99px; background: rgba(5, 6, 7, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none;
+}
+.pf-shots__dots i { display: block; width: 6px; height: 6px; border-radius: 6px; background: rgba(242, 245, 246, 0.38); transition: width 0.45s var(--ease-out), background 0.45s; }
+.pf-shots__dots i.is-on { width: 18px; background: var(--acc, var(--cyan)); }
+.pf-peek .pf-shots__dots { display: none; }
+@media (max-width: 700px) { .pf-shots__dots { bottom: 8px; padding: 5px 7px; } }
 /* tela desligada → ligada, com uma varredura de luz */
 .js .pf-frame__screen::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; background: #050607; opacity: 1; transition: opacity 1.1s ease 0.15s;
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #050607; opacity: 1; transition: opacity 1.1s ease 0.15s;
 }
 .js .is-lit .pf-frame__screen::after { opacity: 0; }
 .pf-frame__screen::before {

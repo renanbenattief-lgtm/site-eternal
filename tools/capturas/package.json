@@ -1,0 +1,11 @@
+{
+  "name": "capturas-portfolio",
+  "private": true,
+  "description": "Ferramentas para capturar as telas reais do portfólio (fora do site publicado).",
+  "dependencies": {
+    "@fontsource-variable/archivo": "*", "@fontsource/archivo": "*", "@fontsource/dm-sans": "*", "@fontsource/inter": "*", "@fontsource/jetbrains-mono": "*",
+    "@fontsource/manrope": "*", "@fontsource/montserrat": "*", "@fontsource/oswald": "*", "@fontsource/rye": "*", "@fontsource/sancreek": "*",
+    "@fontsource/smokum": "*", "@fontsource/sora": "*", "@fontsource/source-sans-3": "*", "@fontsource/zilla-slab": "*",
+    "@supabase/supabase-js": "2.45.4", "echarts": "5.4.3", "three": "0.170.0"
+  }
+}

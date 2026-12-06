@@ -45,7 +45,7 @@ const srv = http.createServer((req, res) => {
     await ready(); await snap('1_inicio');
     const navHome = await pg.evaluate(() => [...document.querySelectorAll('.site-header .nav a')].map((a) => a.getAttribute('href')));
     await go('.site-header a[href="portfolio.html"]', 'portfolio.html');
-    const pf = await pg.evaluate(() => ({ cases: document.querySelectorAll('.pf-case').length, arts: document.querySelectorAll('.pf-frame__screen svg, .pf-frame__screen img').length, list: document.querySelectorAll('#pfList li').length, fonts: document.fonts.check('600 20px "Manrope Variable"'), reduced: document.documentElement.classList.contains('reduced') }));
+    const pf = await pg.evaluate(() => ({ cases: document.querySelectorAll('.pf-case').length, arts: [...document.querySelectorAll('.pf-case .pf-frame__screen')].filter((e) => e.querySelector('svg, img')).length, list: document.querySelectorAll('#pfList li').length, fonts: document.fonts.check('600 20px "Manrope Variable"'), reduced: document.documentElement.classList.contains('reduced') }));
     await snap('2_portfolio');
     await pg.evaluate(() => document.querySelector('#pfList a').click()); await pg.waitForTimeout(2600); await snap('3_trabalho');
     await go('.site-header a[href="escritorio.html"]', 'escritorio.html'); await snap('4_escritorio');
